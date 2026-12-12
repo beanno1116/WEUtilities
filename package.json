@@ -1,0 +1,84 @@
+{
+  "name": "@weutilities/core",
+  "version": "0.1.0",
+  "description": "Everyday JavaScript utilities for browser and Node apps.",
+  "keywords": [
+    "utilities",
+    "utils",
+    "type-check",
+    "validation",
+    "esm",
+    "browser",
+    "node"
+  ],
+  "license": "MIT",
+  "author": "Ben",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./is": {
+      "types": "./types/is.d.ts",
+      "default": "./src/is.js"
+    },
+    "./safe": {
+      "types": "./types/safe.d.ts",
+      "default": "./src/safe.js"
+    },
+    "./string": {
+      "types": "./types/string.d.ts",
+      "default": "./src/string.js"
+    },
+    "./number": {
+      "types": "./types/number.d.ts",
+      "default": "./src/number.js"
+    },
+    "./array": {
+      "types": "./types/array.d.ts",
+      "default": "./src/array.js"
+    },
+    "./object": {
+      "types": "./types/object.d.ts",
+      "default": "./src/object.js"
+    },
+    "./color": {
+      "types": "./types/color.d.ts",
+      "default": "./src/color.js"
+    },
+    "./date": {
+      "types": "./types/date.d.ts",
+      "default": "./src/date.js"
+    },
+    "./browser": {
+      "types": "./types/browser.d.ts",
+      "default": "./src/browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:types": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('types',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm test && npm run build:types",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
